@@ -1,0 +1,31 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+
+path="/home/renato/Desktop/analisi serie A/SerieA24-25-analysis/players_table.csv"
+df =pd.read_csv(path)
+
+selezione=['player_name','goals','xG','xA']
+dfs=df[selezione]
+
+
+df_filtered = df[(df['xG'] >= 2) & (df['goals'] >= 2)]
+xg = df_filtered['xG']
+G = df_filtered['goals']
+xa = df_filtered['xA']
+player = df_filtered['player_name']
+
+def xG_G():
+    plt.figure(figsize=(10,6))
+    plt.scatter(xg, G, c=G, cmap='magma')  # Use corrected G and xg
+    plt.xlabel("xG")  # Added x-axis label
+    plt.ylabel("Goals")  # Added y-axis label
+    plt.title("Goals vs Expected Goals")  # Added a title
+    plt.colorbar(label="Goals") #Add a colorbar to understand the coloring
+    for i in range(len(player)):
+        plt.annotate(player.iloc[i], (xg.iloc[i], G.iloc[i]), fontsize=8, ha='center', va='top')
+    plt.savefig("Xg-G.pdf")
+    plt.show() #Display the graph
+
+xG_G()
